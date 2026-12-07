@@ -4,10 +4,10 @@ android {
     namespace 'com.decometr.app'
     compileSdk 35
     defaultConfig {
-        applicationId 'com.decoart.app'
+        applicationId 'com.decoart.app.repair'
         minSdk 23
         targetSdk 35
-        versionCode 6
-        versionName '6.0'
+        versionCode 1
+        versionName '1.0'
     }
 }
