@@ -5,17 +5,17 @@
 <meta name="theme-color" content="#101827"><title>نوبت‌دهی</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--line:#293950;--muted:#9aabc1;--green:#26c281;--red:#f16b72;--gold:#e7b85c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1d3850 0,transparent 45%),var(--bg);color:#f4f7fb;font-family:Tahoma,Arial,sans-serif;min-height:100vh;padding:18px 14px 40px}
-main{max-width:680px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 20px}.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#2bd18b,#14835e);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 25px #16a06a44}.brand h1{font-size:21px;margin:0 0 4px}.brand small{color:var(--muted)}.pill{font-size:12px;color:#8ee4bd;background:#173c35;padding:7px 10px;border-radius:30px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}.stat,.panel{background:linear-gradient(145deg,#17253a,#111b2b);border:1px solid var(--line);border-radius:18px}.stat{padding:14px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:23px;margin-top:7px}
-.panel{padding:16px;margin:12px 0}.monthbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.monthbar strong{font-size:17px}.arrows{display:flex;gap:8px}.arrows button{width:37px;height:35px;border:1px solid var(--line);background:var(--panel2);color:white;border-radius:10px;font-size:18px}
-.week,.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.week div{text-align:center;color:var(--muted);font-size:11px;padding:5px 0}.day{min-height:43px;border:1px solid var(--line);border-radius:11px;background:#172338;color:#e8eef6;font-size:13px;position:relative}.day.empty{visibility:hidden}.day.free{border-color:#267c5c;background:#12372f}.day.booked{border-color:#a34b57;background:#48252f}.day.today{outline:2px solid var(--gold);outline-offset:1px}.day.selected{box-shadow:0 0 0 2px #e7b85c inset}.legend{display:flex;gap:16px;color:var(--muted);font-size:11px;margin-top:13px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px}.green{background:var(--green)}.pink{background:var(--red)}
-h2{font-size:16px;margin:0 0 13px}.muted{color:var(--muted);font-size:12px;line-height:1.8}.btn{border:0;border-radius:13px;padding:13px 16px;font:inherit;font-weight:bold;background:linear-gradient(135deg,#29c987,#159b6b);color:#06251a;width:100%;margin-top:10px}.btn.secondary{background:#23344b;color:#eaf1f8;border:1px solid var(--line)}.btn.danger{background:#48252f;color:#ffd9dc;border:1px solid #87424d}
-label{display:block;color:#b8c6d8;font-size:12px;margin:12px 0 6px}input,select{width:100%;border:1px solid #34465f;background:#0d1726;color:white;border-radius:11px;padding:12px;font:inherit;outline:none}input:focus,select:focus{border-color:#2ac88a}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{display:flex;gap:8px}.choice button{flex:1;background:#1c2a40;color:#dce7f3;border:1px solid var(--line);border-radius:10px;padding:11px 5px;font:inherit;font-size:12px}.choice button.active{border-color:var(--green);background:#153a31;color:#9bf0c9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1d3850 0,transparent 45%),var(--bg);color:#f4f7fb;font-family:Tahoma,Arial,sans-serif;font-size:13px;min-height:100vh;padding:14px 12px 32px}
+main{max-width:680px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 14px}.brand{display:flex;gap:9px;align-items:center}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#2bd18b,#14835e);display:grid;place-items:center;font-size:19px;box-shadow:0 6px 18px #16a06a33}.brand h1{font-size:17px;margin:0 0 3px}.brand small{color:var(--muted);font-size:11px}.pill{font-size:10px;color:#8ee4bd;background:#173c35;padding:6px 8px;border-radius:30px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}.stat,.panel{background:linear-gradient(145deg,#17253a,#111b2b);border:1px solid var(--line);border-radius:14px}.stat{padding:10px 12px}.stat span{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:19px;margin-top:4px}
+.panel{padding:12px;margin:10px 0}.monthbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}.monthbar strong{font-size:14px}.arrows{display:grid;place-items:center;width:32px;height:31px;border:1px solid var(--line);background:var(--panel2);color:white;border-radius:9px;font-size:17px;padding:0}
+.week,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.week div{text-align:center;color:var(--muted);font-size:10px;padding:4px 0}.day{display:grid;place-items:center;width:100%;min-width:0;min-height:38px;padding:0;border:1px solid var(--line);border-radius:9px;background:#172338;color:#e8eef6;font-size:12px;line-height:1;position:relative}.day.empty{visibility:hidden}.day.free{border-color:#267c5c;background:#12372f}.day.booked{border-color:#a34b57;background:#48252f}.day.today{outline:2px solid var(--gold);outline-offset:1px}.day.selected{box-shadow:0 0 0 2px #e7b85c inset}.legend{display:flex;gap:16px;color:var(--muted);font-size:11px;margin-top:13px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px}.green{background:var(--green)}.pink{background:var(--red)}
+h2{font-size:14px;margin:0 0 10px}.muted{color:var(--muted);font-size:11px;line-height:1.8}.btn{border:0;border-radius:10px;padding:10px 12px;font:inherit;font-size:12px;font-weight:bold;background:linear-gradient(135deg,#29c987,#159b6b);color:#06251a;width:100%;margin-top:8px}.btn.secondary{background:#23344b;color:#eaf1f8;border:1px solid var(--line)}.btn.danger{background:#48252f;color:#ffd9dc;border:1px solid #87424d}
+label{display:block;color:#b8c6d8;font-size:11px;margin:10px 0 5px}input,select{width:100%;border:1px solid #34465f;background:#0d1726;color:white;border-radius:9px;padding:10px 11px;font:inherit;font-size:12px;outline:none}input:focus,select:focus{border-color:#2ac88a}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choice{display:flex;gap:6px}.choice button{flex:1;background:#1c2a40;color:#dce7f3;border:1px solid var(--line);border-radius:9px;padding:9px 4px;font:inherit;font-size:11px}.choice button.active{border-color:var(--green);background:#153a31;color:#9bf0c9}
 .entry{padding:12px;border:1px solid var(--line);border-radius:13px;background:#172338;margin:8px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}.entry strong{font-size:13px}.entry small{display:block;color:var(--muted);margin-top:5px;font-size:11px}.entry button{background:#263950;color:#fff;border:0;border-radius:9px;padding:8px 10px;font:inherit;font-size:11px}
-.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal.show{display:flex}.sheet{width:100%;max-width:620px;max-height:90vh;overflow:auto;background:#111d2d;border:1px solid #33445b;border-radius:22px;padding:19px;box-shadow:0 20px 70px #0009}.sheethead{display:flex;justify-content:space-between;align-items:center}.close{background:#263950;color:white;border:0;border-radius:9px;padding:8px 12px}.hidden{display:none!important}.emptymsg{text-align:center;padding:18px;color:var(--muted);font-size:13px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal.show{display:flex}.sheet{width:100%;max-width:620px;max-height:90vh;overflow:auto;background:#111d2d;border:1px solid #33445b;border-radius:18px;padding:15px;box-shadow:0 20px 70px #0009}.sheethead{display:flex;justify-content:space-between;align-items:center}.close{background:#263950;color:white;border:0;border-radius:9px;padding:8px 12px}.hidden{display:none!important}.emptymsg{text-align:center;padding:18px;color:var(--muted);font-size:13px}
 footer{text-align:center;color:#71849e;font-size:10px;margin-top:18px}
-@media(min-width:560px){body{padding-top:28px}.day{min-height:55px;font-size:15px}}
+@media(min-width:560px){body{padding-top:22px}.day{min-height:43px;font-size:13px}}
 </style></head>
 <body><main>
 <header class="top"><div class="brand"><div class="logo">▦</div><div><h1>نوبت‌دهی</h1><small>مدیریت روزهای کاری و همکاران</small></div></div><span class="pill">● ذخیره روی گوشی</span></header>
@@ -44,24 +44,37 @@ const jalali=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',mon
 const weekday=d=>new Intl.DateTimeFormat('fa-IR',{weekday:'long'}).format(d);
 const monthName=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long',year:'numeric'}).format(d);
 function persist(){localStorage.setItem('nobat_bookings',JSON.stringify(bookings));localStorage.setItem('nobat_coworkers',JSON.stringify(coworkers))}
+function jparts(d){
+ const p=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);
+ return {year:+p.find(x=>x.type==='year').value,month:+p.find(x=>x.type==='month').value,day:+p.find(x=>x.type==='day').value};
+}
+function getJalaliMonth(anchor){
+ const target=jparts(anchor);let first=new Date(anchor);
+ while(jparts(first).day!==1)first.setDate(first.getDate()-1);
+ const days=[];let d=new Date(first);
+ while(true){const p=jparts(d);if(p.year!==target.year||p.month!==target.month)break;days.push(new Date(d));d.setDate(d.getDate()+1)}
+ return days;
+}
 function render(){
- $('monthTitle').textContent=monthName(view);$('week').innerHTML=fa.map(x=>'<div>'+x.slice(0,1)+'</div>').join('');
- let first=new Date(view.getFullYear(),view.getMonth(),1),last=new Date(view.getFullYear(),view.getMonth()+1,0),html='';
- for(let i=0;i<first.getDay();i++)html+='<button class="day empty"></button>';
- for(let n=1;n<=last.getDate();n++){let d=new Date(view.getFullYear(),view.getMonth(),n),k=key(d),b=bookings[k],cls=b?'booked':'free';if(key(d)===key(today))cls+=' today';if(key(d)===key(selected))cls+=' selected';html+='<button class="day '+cls+'" data-day="'+n+'">'+fmt(n)+'</button>'}
- $('calendar').innerHTML=html;$('calendar').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selected=new Date(view.getFullYear(),view.getMonth(),+b.dataset.day);render()});
- let inMonth=Object.keys(bookings).filter(k=>k.startsWith(view.getFullYear()+'-'+String(view.getMonth()+1).padStart(2,'0'))).length;
- $('monthCount').textContent=fmt(inMonth);$('freeCount').textContent=fmt(last.getDate()-inMonth);
+ const days=getJalaliMonth(view),first=days[0],jp=jparts(first);
+ $('monthTitle').textContent=monthName(first);
+ $('week').innerHTML=['ی','د','س','چ','پ','ج','ش'].map(x=>'<div>'+x+'</div>').join('');
+ let html='';
+ for(let i=0;i<first.getDay();i++)html+='<button class="day empty" aria-hidden="true" tabindex="-1"></button>';
+ days.forEach(d=>{let k=key(d),b=bookings[k],cls=b?'booked':'free';if(key(d)===key(today))cls+=' today';if(key(d)===key(selected))cls+=' selected';html+='<button class="day '+cls+'" data-day="'+key(d)+'">'+fmt(jparts(d).day)+'</button>'});
+ $('calendar').innerHTML=html;$('calendar').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{const [y,m,d]=b.dataset.day.split('-').map(Number);selected=new Date(y,m-1,d);render()});
+ let inMonth=Object.keys(bookings).filter(k=>{const [y,m,d]=k.split('-').map(Number),p=jparts(new Date(y,m-1,d));return p.year===jp.year&&p.month===jp.month}).length;
+ $('monthCount').textContent=fmt(inMonth);$('freeCount').textContent=fmt(Math.max(0,days.length-inMonth));
  let b=bookings[key(selected)];$('selectedInfo').innerHTML='<b>'+jalali(selected)+' · '+weekday(selected)+'</b><br>'+(b?'🔴 رزرو شده برای '+escapeHtml(b.coworker)+' — '+typeName(b.type):'🟢 این روز خالی است');
  $('newBooking').textContent=b?'مشاهده / ویرایش نوبت':'＋ ثبت نوبت برای این روز';
  $('bookingList').innerHTML=Object.keys(bookings).sort().map(k=>{let x=bookings[k],d=new Date(...k.split('-').map((v,i)=>i===1?+v-1:+v));return '<div class="entry"><div><strong>'+jalali(d)+' · '+weekday(d)+'</strong><small>'+escapeHtml(x.coworker)+' · '+typeName(x.type)+'</small></div><button data-open="'+k+'">جزئیات</button></div>'}).join('')||'<div class="emptymsg">هنوز نوبتی ثبت نشده است.</div>';
- $('bookingList').querySelectorAll('[data-open]').forEach(x=>x.onclick=()=>{let [y,m,d]=x.dataset.open.split('-').map(Number);selected=new Date(y,m-1,d);view=new Date(y,m-1,1);render();openForm()});
+ $('bookingList').querySelectorAll('[data-open]').forEach(x=>x.onclick=()=>{let [y,m,d]=x.dataset.open.split('-').map(Number);selected=new Date(y,m-1,d);view=new Date(y,m-1,d);render();openForm()});
  renderCoworkers();
 }
 function typeName(t){return t==='install'?'فقط نصب':t==='prep'?'فقط زیرسازی':'نصب + زیرسازی'}
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderCoworkers(){$('datalist').innerHTML=coworkers.map(x=>'<option value="'+escapeHtml(x)+'">').join('');$('coworkerList').textContent=coworkers.length?coworkers.join('، '):'هنوز همکاری اضافه نشده است.'}
-$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render()};$('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()};
+$('prev').onclick=()=>{const ds=getJalaliMonth(view);view=new Date(ds[0]);view.setDate(view.getDate()-1);render()};$('next').onclick=()=>{const ds=getJalaliMonth(view);view=new Date(ds[ds.length-1]);view.setDate(view.getDate()+1);render()};
 $('addCoworker').onclick=()=>{let n=$('coworkerNew').value.trim();if(!n)return;if(!coworkers.includes(n))coworkers.push(n);$('coworkerNew').value='';persist();renderCoworkers()};
 function setType(t){type=t;document.querySelectorAll('#types button').forEach(b=>b.classList.toggle('active',b.dataset.type===t));$('rollWrap').classList.toggle('hidden',t==='prep');$('areaWrap').classList.toggle('hidden',t==='install')}
 document.querySelectorAll('#types button').forEach(b=>b.onclick=()=>setType(b.dataset.type));
