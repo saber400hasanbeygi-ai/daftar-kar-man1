@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:theme="@android:style/Theme.Material.NoActionBar" android:label="DECO ART" android:usesCleartextTraffic="false" android:allowBackup="true">
+    <application android:theme="@android:style/Theme.Material.NoActionBar" android:label="DECO ART" android:icon="@drawable/deco_art_icon" android:roundIcon="@drawable/deco_art_icon" android:usesCleartextTraffic="false" android:allowBackup="true">
         <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
