@@ -78,8 +78,16 @@ $('prev').onclick=()=>{const ds=getJalaliMonth(view);view=new Date(ds[0]);view.s
 $('addCoworker').onclick=()=>{let n=$('coworkerNew').value.trim();if(!n)return;if(!coworkers.includes(n))coworkers.push(n);$('coworkerNew').value='';persist();renderCoworkers()};
 $('menuToggle').onclick=()=> $('coworkerMenu').classList.toggle('hidden');
 $('menuClose').onclick=()=> $('coworkerMenu').classList.add('hidden');
-$('firstBooking').onclick=()=>{try{const keys=Object.keys(bookings).sort();let target;if(keys.length){const [y,m,d]=keys[keys.length-1].split('-').map(Number);target=new Date(y,m-1,d+1)}else{target=new Date(today.getFullYear(),today.getMonth(),today.getDate())}while(bookings[key(target)])target.setDate(target.getDate()+1);selected=new Date(target);view=new Date(target);render();$('firstBookingDate').textContent=weekday(target)+'، '+jalali(target);$('firstBookingNotice').style.setProperty('display','flex','important');}catch(e){const n=$('firstBookingNotice');$('firstBookingDate').textContent='خطا در نمایش تاریخ: '+e.message;n.style.setProperty('display','flex','important')}};
-$('closeFirstBookingNotice').onclick=()=>$('firstBookingNotice').style.setProperty('display','none','important');
+function showFirstBookingMessage(message){
+ let box=document.getElementById('firstBookingToast');
+ if(!box){box=document.createElement('div');box.id='firstBookingToast';box.style.cssText='position:fixed;top:16px;left:12px;right:12px;z-index:2147483647;background:#173c32;border:2px solid #55b88c;border-radius:16px;padding:18px;color:#e3fff0;text-align:center;font: bold 17px Tahoma,Arial,sans-serif;box-shadow:0 10px 40px #000b';document.body.appendChild(box);}
+ box.innerHTML='';
+ const title=document.createElement('div');title.textContent='اولین روز خالی برای ثبت نوبت';title.style.marginBottom='10px';
+ const date=document.createElement('div');date.textContent=message;date.style.fontSize='20px';date.style.marginBottom='14px';
+ const close=document.createElement('button');close.type='button';close.textContent='متوجه شدم';close.style.cssText='background:#55b88c;color:#08251b;border:0;border-radius:10px;padding:10px 25px;font:bold 14px Tahoma';
+ close.onclick=()=>box.remove();box.append(title,date,close);
+}
+$('firstBooking').onclick=()=>{try{const keys=Object.keys(bookings).sort();let target;if(keys.length){const [y,m,d]=keys[keys.length-1].split('-').map(Number);target=new Date(y,m-1,d+1)}else{target=new Date(today.getFullYear(),today.getMonth(),today.getDate())}while(bookings[key(target)])target.setDate(target.getDate()+1);selected=new Date(target);view=new Date(target);render();showFirstBookingMessage(weekday(target)+'، '+jalali(target));}catch(e){showFirstBookingMessage('خطا در نمایش تاریخ: '+e.message)}};
 function setType(t){type=t;document.querySelectorAll('#types button').forEach(b=>b.classList.toggle('active',b.dataset.type===t));$('rollWrap').classList.toggle('hidden',t==='prep');$('areaWrap').classList.toggle('hidden',t==='install')}
 document.querySelectorAll('#types button').forEach(b=>b.onclick=()=>setType(b.dataset.type));
 function openForm(){editKey=key(selected);let b=bookings[editKey];$('formTitle').textContent=b?'ویرایش نوبت':'ثبت نوبت جدید';$('formDate').textContent=jalali(selected)+' · '+weekday(selected);$('coworker').value=b?.coworker||'';$('rolls').value=b?.rolls||'';$('area').value=b?.area||'';setType(b?.type||'install');$('delete').classList.toggle('hidden',!b);$('modal').classList.add('show')}
