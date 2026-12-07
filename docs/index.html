@@ -107,7 +107,7 @@ function render(){
  let b=bookings[key(selected)];$('selectedInfo').innerHTML='<b>'+jalali(selected)+' · '+weekday(selected)+'</b><br>'+(b?'🔴 رزرو شده برای '+escapeHtml(b.coworker)+' — '+typeName(b.type):'🟢 این روز خالی است');
  $('newBooking').textContent=b?'مشاهده جزئیات نوبت':'＋ ثبت نوبت برای این روز';
  $('bookingList').innerHTML=Object.keys(bookings).sort().filter(k=>(bookings[k].groupStart||k)===k).map(k=>{let x=bookings[k],d=new Date(...k.split('-').map((v,i)=>i===1?+v-1:+v));return '<div class="entry"><div><strong>'+jalali(d)+' · '+weekday(d)+'</strong><small>'+escapeHtml(x.coworker)+' · '+typeName(x.type)+' · '+fmt(x.duration||1)+' روز کاری</small></div><button data-open="'+k+'">جزئیات</button></div>'}).join('')||'<div class="emptymsg">هنوز نوبتی ثبت نشده است.</div>';
- $('bookingList').querySelectorAll('[data-open]').forEach(x=>x.onclick=()=>{let [y,m,d]=x.dataset.open.split('-').map(Number);selected=new Date(y,m-1,d);view=new Date(y,m-1,d);render();openDetails()});
+ $('bookingList').querySelectorAll('[data-open]').forEach(x=>x.onclick=e=>{e.preventDefault();e.stopPropagation();const [y,m,d]=x.dataset.open.split('-').map(Number);selected=new Date(y,m-1,d);view=new Date(y,m-1,d);openDetails();});
  renderCoworkers();
 }
 function typeName(t){return t==='install'?'فقط نصب':t==='prep'?'فقط زیرسازی':'نصب + زیرسازی'}
@@ -149,7 +149,7 @@ function setType(t){type=t;document.querySelectorAll('#types button').forEach(b=
 document.querySelectorAll('#types button').forEach(b=>b.onclick=()=>setType(b.dataset.type));
 let detailKey=null;
 function openDetails(){
- detailKey=key(selected);let b=bookings[detailKey];if(!b)return;
+ detailKey=key(selected);let b=bookings[detailKey];if(!b){$('detailsModal').classList.remove('show');return;}
  if(b.groupStart)detailKey=b.groupStart;
  b=bookings[detailKey];
  const [y,m,d]=detailKey.split('-').map(Number),start=new Date(y,m-1,d);
@@ -170,7 +170,7 @@ $('detailsModal').onclick=e=>{if(e.target===$('detailsModal'))$('detailsModal').
 $('detailsEdit').onclick=()=>{const [y,m,d]=detailKey.split('-').map(Number);selected=new Date(y,m-1,d);$('detailsModal').classList.remove('show');openForm()};
 $('detailsDelete').onclick=()=>{if(confirm('این نوبت و تمام روزهای مربوط به آن حذف شود؟'))removeBookingGroup(detailKey)};
 function openForm(){editKey=key(selected);let b=bookings[editKey];if(b&&b.groupStart)editKey=b.groupStart;b=bookings[editKey];$('formTitle').textContent=b?'ویرایش نوبت':'ثبت نوبت جدید';$('formDate').textContent=jalali(selected)+' · '+weekday(selected);$('coworker').value=b?.coworker||'';$('coworkerPicker').value=b?.coworker||'';$('rolls').value=b?.rolls||'';$('area').value=b?.area||'';$('duration').value=b?.duration||1;setType(b?.type||'install');$('delete').classList.toggle('hidden',!b);$('modal').classList.add('show')}
-$('newBooking').onclick=()=>{if(bookings[key(selected)])openDetails();else openForm()};$('close').onclick=()=>$('modal').classList.remove('show');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};
+$('newBooking').onclick=e=>{e.preventDefault();e.stopPropagation();if(bookings[key(selected)])openDetails();else openForm()};$('close').onclick=()=>$('modal').classList.remove('show');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};
 $('save').onclick=()=>{let name=$('coworker').value.trim()||$('coworkerPicker').value.trim(),duration=Math.max(1,Math.min(90,parseInt($('duration').value,10)||1));if(!name){alert('نام همکار را وارد کن');return}if(type!=='prep'&&!$('rolls').value){alert('تعداد رول را وارد کن');return}if(type!=='install'&&!$('area').value){alert('متراژ زیرسازی را وارد کن');return}let dates=[],d=new Date(selected);while(dates.length<duration){if(d.getDay()!==5)dates.push(key(d));d.setDate(d.getDate()+1)}let old=bookings[editKey],oldStart=old?(old.groupStart||editKey):null;let conflict=dates.find(k=>bookings[k]&&(bookings[k].groupStart||k)!==oldStart);if(conflict){alert('این مدت با نوبت دیگری تداخل دارد.');return}if(old){Object.keys(bookings).forEach(k=>{if((bookings[k].groupStart||k)===oldStart)delete bookings[k]})}let data={coworker:name,type,rolls:type==='prep'?'':$('rolls').value,area:type==='install'?'':$('area').value,duration,groupStart:key(selected)};dates.forEach(k=>bookings[k]={...data});if(!coworkers.includes(name))coworkers.push(name);persist();$('modal').classList.remove('show');render()};
 $('delete').onclick=()=>{if(confirm('این نوبت حذف شود؟')){let old=bookings[editKey],start=old?.groupStart||editKey;Object.keys(bookings).forEach(k=>{if((bookings[k].groupStart||k)===start)delete bookings[k]});persist();$('modal').classList.remove('show');render()}};
 render();
