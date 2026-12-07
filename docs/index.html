@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><title>نوبت‌دهی</title>
+<meta name="theme-color" content="#070707"><title>نوبت‌دهی</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--line:#293950;--muted:#9aabc1;--green:#26c281;--red:#f16b72;--gold:#e7b85c}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1d3850 0,transparent 45%),var(--bg);color:#f4f7fb;font-family:Tahoma,Arial,sans-serif;font-size:13px;min-height:100vh;padding:14px 12px 32px}
@@ -16,6 +16,43 @@ label{display:block;color:#b8c6d8;font-size:11px;margin:10px 0 5px}input,select{
 .modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal.show{display:flex}.sheet{width:100%;max-width:620px;max-height:90vh;overflow:auto;background:#111d2d;border:1px solid #33445b;border-radius:18px;padding:15px;box-shadow:0 20px 70px #0009}.sheethead{display:flex;justify-content:space-between;align-items:center}.close{background:#263950;color:white;border:0;border-radius:9px;padding:8px 12px}.hidden{display:none!important}.emptymsg{text-align:center;padding:18px;color:var(--muted);font-size:13px}.notice{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:9999;width:calc(100% - 32px);max-width:420px;padding:16px;border:1px solid #55b88c;background:#153b32;color:#d7ffeb;border-radius:14px;font-size:14px;text-align:center;box-shadow:0 12px 40px #000b;display:none}.notice.show{display:block;animation:noticeIn .25s ease-out}.notice strong{display:block;font-size:17px;margin-top:7px}@keyframes noticeIn{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
 footer{text-align:center;color:#71849e;font-size:10px;margin-top:18px}
 @media(min-width:560px){body{padding-top:22px}.day{min-height:43px;font-size:13px}}
+
+/* Black & gold visual theme */
+:root{color-scheme:dark;--bg:#070707;--panel:#15130f;--panel2:#211c12;--line:#4b3b20;--muted:#b6a783;--green:#d8b45d;--red:#d96b70;--gold:#f2cf79}
+body{background:radial-gradient(ellipse at 85% -10%,#4a3718 0,transparent 43%),#070707;color:#f8f2e5}
+.brand h1{font-family:"B Nazanin","Noto Naskh Arabic","Georgia",serif;font-size:25px;font-weight:800;letter-spacing:.3px;color:#f1ce78;text-shadow:0 2px 14px #c4933444;margin:0 0 1px}
+.brand small{color:#c3b28d}
+.logo{background:linear-gradient(145deg,#f3d486,#a87824);color:#171006;box-shadow:0 6px 20px #c18b3038}
+.topbtn{border-color:#9d762e;background:#342711;color:#f4d98e}
+.dots,.arrows{border-color:#594522;background:#211b10;color:#f4d98e}
+.menu,.sheet{background:#15120c;border-color:#594522}
+.stat,.panel{background:linear-gradient(145deg,#1b1710,#100e0a);border-color:#4b3b20}
+.day{background:#19150e;border-color:#514124;color:#f5ecd8}
+.day.free{border-color:#b38a3b;background:#332710;color:#f6d98d}
+.day.booked{border-color:#a34b57;background:#48252f}
+.day.holiday{background:#201c16;color:#9c927d;border-color:#514a3b}
+.day.today{outline-color:#f2cf79}
+.day.selected{box-shadow:0 0 0 2px #f2cf79 inset}
+.legend{color:#c5b794}
+.dot.green{background:#e2bb62}
+.btn{background:linear-gradient(135deg,#f2d486,#b9852d);color:#211605}
+.btn.secondary{background:#292115;color:#f1dfb7;border-color:#594522}
+.btn.danger{background:#48252f;color:#ffd9dc;border-color:#87424d}
+input,select{border-color:#574522;background:#0d0b08;color:#fff4d9}
+input:focus,select:focus{border-color:#e4bd67}
+.choice button{background:#211b11;color:#e9dec6;border-color:#514124}
+.choice button.active{border-color:#d6ad55;background:#3a2b12;color:#f6dc98}
+.coworker-manage{background:#211b11;border-color:#514124}
+.coworker-manage button{background:#382b15;color:#f7e2ae}
+.coworker-chip{border-color:#a17a32;background:#342711;color:#f4d98e}
+.coworker-scroll{border-color:#514124;background:#0d0b08}
+.entry{background:#1b1710;border-color:#514124}
+.entry button,.close{background:#382b15;color:#f7e2ae}
+footer{color:#9e8d69}
+.notice{border-color:#c39b4c;background:#342711;color:#ffefc7}
+#firstBookingNotice>div{background:#21190d!important;border-color:#d6ad55!important;color:#ffefc7!important}
+#closeFirstBookingNotice{background:#d6ad55!important;color:#211605!important}
+
 </style></head>
 <body><main>
 <header class="top"><div class="brand"><div class="logo">▦</div><div><h1>نوبت‌دهی</h1><small>مدیریت روزهای کاری و همکاران</small></div></div><div class="topactions"><button class="topbtn" id="firstBooking">اولین نوبت</button><button class="dots" id="menuToggle" aria-label="منو">⋮</button><div class="menu hidden" id="coworkerMenu"><div class="menuhead"><strong>مدیریت همکاران</strong><button class="close" id="menuClose">✕</button></div><div class="row"><input id="coworkerNew" placeholder="نام همکار جدید"><button class="btn" id="addCoworker">افزودن</button></div><div id="coworkerList" class="muted"></div><div class="muted">● اطلاعات روی همین گوشی ذخیره می‌شود</div></div></div></header>
