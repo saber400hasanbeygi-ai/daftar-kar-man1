@@ -63,7 +63,7 @@ footer{color:#9e8d69}
 
 <footer>نسخه آزمایشی · اطلاعات فقط در حافظه همین مرورگر ذخیره می‌شود</footer>
 </main>
-<div id="firstBookingNotice" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:24px"><div style="width:100%;max-width:360px;background:#173c32;border:2px solid #55b88c;border-radius:18px;padding:24px;text-align:center;color:#e3fff0;box-shadow:0 12px 50px #000"><div style="font-size:18px;font-weight:bold;margin-bottom:12px">اولین روز خالی برای ثبت نوبت</div><div id="firstBookingDate" style="font-size:21px;font-weight:bold;margin-bottom:20px"></div><button id="closeFirstBookingNotice" style="background:#55b88c;color:#08251b;border:0;border-radius:10px;padding:11px 28px;font-size:15px;font-weight:bold">متوجه شدم</button></div></div><div class="modal" id="modal"><div class="sheet"><div class="sheethead"><h2 id="formTitle">ثبت نوبت</h2><button class="close" id="close">بستن</button></div><div class="muted" id="formDate"></div>
+<div id="firstBookingNotice" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:24px"><div style="width:100%;max-width:360px;background:#173c32;border:2px solid #55b88c;border-radius:18px;padding:24px;text-align:center;color:#e3fff0;box-shadow:0 12px 50px #000"><div style="font-size:18px;font-weight:bold;margin-bottom:12px">اولین روز خالی برای ثبت نوبت</div><div id="firstBookingDate" style="font-size:21px;font-weight:bold;margin-bottom:20px"></div><button id="closeFirstBookingNotice" style="background:#55b88c;color:#08251b;border:0;border-radius:10px;padding:11px 28px;font-size:15px;font-weight:bold">متوجه شدم</button></div></div><div class="modal" id="detailsModal"><div class="sheet"><div class="sheethead"><h2>جزئیات نوبت</h2><button class="close" id="detailsClose">بستن</button></div><div id="detailsContent"></div><button class="btn" id="detailsEdit">ویرایش نوبت</button><button class="btn danger" id="detailsDelete">حذف نوبت</button></div></div><div class="modal" id="modal"><div class="sheet"><div class="sheethead"><h2 id="formTitle">ثبت نوبت</h2><button class="close" id="close">بستن</button></div><div class="muted" id="formDate"></div>
 <label>انتخاب همکار از فهرست (قابل اسکرول)</label><div class="coworker-scroll"><select id="coworkerPicker" size="4"><option value="">هنوز همکاری ثبت نشده</option></select></div><label>یا نام همکار را وارد کن</label><input id="coworker" list="coworkers" placeholder="انتخاب یا تایپ نام همکار"><datalist id="coworkers"></datalist>
 <label>نوع فعالیت</label><div class="choice" id="types"><button data-type="install" class="active">فقط نصب</button><button data-type="prep">فقط زیرسازی</button><button data-type="both">نصب + زیرسازی</button></div>
 <div id="rollWrap"><label>تعداد رول</label><input id="rolls" type="number" min="0" step="0.5" placeholder="مثلاً ۲۰"></div>
@@ -105,9 +105,9 @@ function render(){
  let inMonth=Object.keys(bookings).filter(k=>{const [y,m,d]=k.split('-').map(Number),p=jparts(new Date(y,m-1,d));return p.year===jp.year&&p.month===jp.month}).length;
  $('monthCount').textContent=fmt(inMonth);$('freeCount').textContent=fmt(Math.max(0,days.length-inMonth));
  let b=bookings[key(selected)];$('selectedInfo').innerHTML='<b>'+jalali(selected)+' · '+weekday(selected)+'</b><br>'+(b?'🔴 رزرو شده برای '+escapeHtml(b.coworker)+' — '+typeName(b.type):'🟢 این روز خالی است');
- $('newBooking').textContent=b?'مشاهده / ویرایش نوبت':'＋ ثبت نوبت برای این روز';
+ $('newBooking').textContent=b?'مشاهده جزئیات نوبت':'＋ ثبت نوبت برای این روز';
  $('bookingList').innerHTML=Object.keys(bookings).sort().filter(k=>(bookings[k].groupStart||k)===k).map(k=>{let x=bookings[k],d=new Date(...k.split('-').map((v,i)=>i===1?+v-1:+v));return '<div class="entry"><div><strong>'+jalali(d)+' · '+weekday(d)+'</strong><small>'+escapeHtml(x.coworker)+' · '+typeName(x.type)+' · '+fmt(x.duration||1)+' روز کاری</small></div><button data-open="'+k+'">جزئیات</button></div>'}).join('')||'<div class="emptymsg">هنوز نوبتی ثبت نشده است.</div>';
- $('bookingList').querySelectorAll('[data-open]').forEach(x=>x.onclick=()=>{let [y,m,d]=x.dataset.open.split('-').map(Number);selected=new Date(y,m-1,d);view=new Date(y,m-1,d);render();openForm()});
+ $('bookingList').querySelectorAll('[data-open]').forEach(x=>x.onclick=()=>{let [y,m,d]=x.dataset.open.split('-').map(Number);selected=new Date(y,m-1,d);view=new Date(y,m-1,d);render();openDetails()});
  renderCoworkers();
 }
 function typeName(t){return t==='install'?'فقط نصب':t==='prep'?'فقط زیرسازی':'نصب + زیرسازی'}
@@ -147,8 +147,30 @@ $('firstBooking').onclick=()=>{try{const keys=Object.keys(bookings).sort();let t
 $('closeFirstBookingNotice').onclick=()=>$('firstBookingNotice').style.setProperty('display','none','important');
 function setType(t){type=t;document.querySelectorAll('#types button').forEach(b=>b.classList.toggle('active',b.dataset.type===t));$('rollWrap').classList.toggle('hidden',t==='prep');$('areaWrap').classList.toggle('hidden',t==='install')}
 document.querySelectorAll('#types button').forEach(b=>b.onclick=()=>setType(b.dataset.type));
+let detailKey=null;
+function openDetails(){
+ detailKey=key(selected);let b=bookings[detailKey];if(!b)return;
+ if(b.groupStart)detailKey=b.groupStart;
+ b=bookings[detailKey];
+ const [y,m,d]=detailKey.split('-').map(Number),start=new Date(y,m-1,d);
+ const duration=b.duration||1;let end=new Date(start),count=1;
+ while(count<duration){end.setDate(end.getDate()+1);if(end.getDay()!==5)count++}
+ const rows=[['همکار',escapeHtml(b.coworker)],['نوع فعالیت',typeName(b.type)],['تعداد رول',b.type==='prep'?'—':fmt(b.rolls)],['متراژ زیرسازی',b.type==='install'?'—':fmt(b.area)+' مترمربع'],['مدت کار',fmt(duration)+' روز کاری'],['تاریخ شروع',jalali(start)+' · '+weekday(start)],['تاریخ پایان',jalali(end)+' · '+weekday(end)]];
+ $('detailsContent').innerHTML=rows.map(([a,v])=>'<div class="entry"><div><strong>'+a+'</strong><small>'+v+'</small></div></div>').join('');
+ $('detailsModal').classList.add('show');
+}
+function removeBookingGroup(start){
+ const old=bookings[start];if(!old)return;
+ const group=old.groupStart||start;
+ Object.keys(bookings).forEach(k=>{if((bookings[k].groupStart||k)===group)delete bookings[k]});
+ persist();$('detailsModal').classList.remove('show');$('modal').classList.remove('show');render();
+}
+$('detailsClose').onclick=()=>$('detailsModal').classList.remove('show');
+$('detailsModal').onclick=e=>{if(e.target===$('detailsModal'))$('detailsModal').classList.remove('show')};
+$('detailsEdit').onclick=()=>{const [y,m,d]=detailKey.split('-').map(Number);selected=new Date(y,m-1,d);$('detailsModal').classList.remove('show');openForm()};
+$('detailsDelete').onclick=()=>{if(confirm('این نوبت و تمام روزهای مربوط به آن حذف شود؟'))removeBookingGroup(detailKey)};
 function openForm(){editKey=key(selected);let b=bookings[editKey];if(b&&b.groupStart)editKey=b.groupStart;b=bookings[editKey];$('formTitle').textContent=b?'ویرایش نوبت':'ثبت نوبت جدید';$('formDate').textContent=jalali(selected)+' · '+weekday(selected);$('coworker').value=b?.coworker||'';$('coworkerPicker').value=b?.coworker||'';$('rolls').value=b?.rolls||'';$('area').value=b?.area||'';$('duration').value=b?.duration||1;setType(b?.type||'install');$('delete').classList.toggle('hidden',!b);$('modal').classList.add('show')}
-$('newBooking').onclick=()=>openForm();$('close').onclick=()=>$('modal').classList.remove('show');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};
+$('newBooking').onclick=()=>{if(bookings[key(selected)])openDetails();else openForm()};$('close').onclick=()=>$('modal').classList.remove('show');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};
 $('save').onclick=()=>{let name=$('coworker').value.trim()||$('coworkerPicker').value.trim(),duration=Math.max(1,Math.min(90,parseInt($('duration').value,10)||1));if(!name){alert('نام همکار را وارد کن');return}if(type!=='prep'&&!$('rolls').value){alert('تعداد رول را وارد کن');return}if(type!=='install'&&!$('area').value){alert('متراژ زیرسازی را وارد کن');return}let dates=[],d=new Date(selected);while(dates.length<duration){if(d.getDay()!==5)dates.push(key(d));d.setDate(d.getDate()+1)}let old=bookings[editKey],oldStart=old?(old.groupStart||editKey):null;let conflict=dates.find(k=>bookings[k]&&(bookings[k].groupStart||k)!==oldStart);if(conflict){alert('این مدت با نوبت دیگری تداخل دارد.');return}if(old){Object.keys(bookings).forEach(k=>{if((bookings[k].groupStart||k)===oldStart)delete bookings[k]})}let data={coworker:name,type,rolls:type==='prep'?'':$('rolls').value,area:type==='install'?'':$('area').value,duration,groupStart:key(selected)};dates.forEach(k=>bookings[k]={...data});if(!coworkers.includes(name))coworkers.push(name);persist();$('modal').classList.remove('show');render()};
 $('delete').onclick=()=>{if(confirm('این نوبت حذف شود؟')){let old=bookings[editKey],start=old?.groupStart||editKey;Object.keys(bookings).forEach(k=>{if((bookings[k].groupStart||k)===start)delete bookings[k]});persist();$('modal').classList.remove('show');render()}};
 render();
