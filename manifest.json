@@ -1,15 +1,15 @@
 {
   "id": "/daftar-kar-man1/",
-  "name": "DecoArt",
-  "short_name": "DecoArt",
-  "description": "مدیریت سفارش‌های نصب کاغذ دیواری و حسابداری",
+  "name": "DECO ART",
+  "short_name": "DECO ART",
+  "description": "مدیریت یکپارچه محاسبات، پروژه‌ها، حسابداری و نوبت‌دهی نصب کاغذ دیواری",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "/daftar-kar-man1/",
   "scope": "/daftar-kar-man1/",
   "display": "standalone",
-  "background_color": "#f2f5f4",
-  "theme_color": "#176b57",
+  "background_color": "#0d0f12",
+  "theme_color": "#d6ad55",
   "icons": [
     {
       "src": "icon.svg",
