@@ -73,7 +73,7 @@ function render(){
 }
 function typeName(t){return t==='install'?'فقط نصب':t==='prep'?'فقط زیرسازی':'نصب + زیرسازی'}
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderCoworkers(){$('datalist').innerHTML=coworkers.map(x=>'<option value="'+escapeHtml(x)+'">').join('');$('coworkerList').textContent=coworkers.length?coworkers.join('، '):'هنوز همکاری اضافه نشده است.'}
+function renderCoworkers(){$('coworkers').innerHTML=coworkers.map(x=>'<option value="'+escapeHtml(x)+'">').join('');$('coworkerList').textContent=coworkers.length?coworkers.join('، '):'هنوز همکاری اضافه نشده است.'}
 $('prev').onclick=()=>{const ds=getJalaliMonth(view);view=new Date(ds[0]);view.setDate(view.getDate()-1);render()};$('next').onclick=()=>{const ds=getJalaliMonth(view);view=new Date(ds[ds.length-1]);view.setDate(view.getDate()+1);render()};
 $('addCoworker').onclick=()=>{let n=$('coworkerNew').value.trim();if(!n)return;if(!coworkers.includes(n))coworkers.push(n);$('coworkerNew').value='';persist();renderCoworkers()};
 $('menuToggle').onclick=()=> $('coworkerMenu').classList.toggle('hidden');
